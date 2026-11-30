@@ -9,6 +9,7 @@
   On the SAMD09 breakout these are pins 5, 6, and 7
   On the ATtinyxy7 breakout these are pins 0, 1, 9, 12, 13
   On the ATtinyxy6 breakout these are pins 0, 1, 7, 11, 16
+  On the STM32C011 breakout these are pins 0-8, 11, 14, and 15 (onboard LED)
 */
 
 #include "Adafruit_seesaw.h"
