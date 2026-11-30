@@ -20,7 +20,18 @@ void setup() {
     while(1) delay(10);
   }
   
-  Serial.println(F("seesaw started OK!"));
+  uint16_t pid;
+  uint8_t year, month, day;
+  ss.getProdDatecode(&pid, &year, &month, &day);
+  Serial.print(F("seesaw PID "));
+  Serial.print(pid);
+  Serial.print(F(", firmware date "));
+  Serial.print(2000 + year);
+  Serial.print('/');
+  Serial.print(month);
+  Serial.print('/');
+  Serial.print(day);
+  Serial.print(F("\n\r"));
 
   Serial.print(F("Initial read from address 0x02...0x"));
   eepromval = ss.EEPROMRead8(0x02);
