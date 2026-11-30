@@ -18,6 +18,7 @@
 #include "Adafruit_seesaw.h"
 #include <seesaw_neopixel.h>
 
+// STM32C031: use 0x49 and wire encoder A to seesaw 2, B to 3, and common to GND.
 #define SEESAW_ADDR          0x36
 
 Adafruit_seesaw ss;

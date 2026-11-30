@@ -7,8 +7,9 @@
 
 Adafruit_seesaw ss;
 
-//blink pins PA11, PA12, PA13
-uint32_t mask = ((uint32_t)0b111 << 11);
+// On STM32C031, set firstPin to 5 to blink 5, 6, 7; pin 13 is reserved for SWD.
+const uint8_t firstPin = 11;
+uint32_t mask = 0b111UL << firstPin;
 
 void setup() {
   Serial.begin(115200);

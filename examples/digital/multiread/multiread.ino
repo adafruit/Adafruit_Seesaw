@@ -6,8 +6,9 @@
 
 Adafruit_seesaw ss;
 
-//read pins A8, A9, A10
-uint32_t mask = ((uint32_t)0b111 << 8);
+// On STM32C031, set firstPin to 5 to read 5, 6, 7; there are no pins 9 or 10.
+const uint8_t firstPin = 8;
+uint32_t mask = 0b111UL << firstPin;
 
 void setup() {
   Serial.begin(9600);

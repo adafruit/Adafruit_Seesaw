@@ -4,11 +4,12 @@
 
 #include "Adafruit_seesaw.h"
 
-//connect the interrupt pin on the seesaw (pin 8 on samd09 breakout) to this pin on your arduino
+// Wire seesaw INT (8 on SAMD09, INT on STM32C031) to Arduino pin 3.
+// Pull INT up to the breakout's 3.3V with 10k, not to the host's 5V.
 #define INT_PIN 3
 
-//the interrupt will fire when this pin on the seesaw changes state 
-#define SCAN_PIN 9
+// Tap seesaw pin 11 to GND to trigger an interrupt.
+#define SCAN_PIN 11
 
 Adafruit_seesaw ss;
 
@@ -26,7 +27,7 @@ void setup() {
   
   Serial.println(F("seesaw started OK!"));
 
-  pinMode(INT_PIN, INPUT_PULLUP);
+  pinMode(INT_PIN, INPUT);
   ss.pinModeBulk(mask, INPUT_PULLUP);
   ss.setGPIOInterrupts(mask, 1);
 }

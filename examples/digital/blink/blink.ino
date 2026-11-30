@@ -2,6 +2,7 @@
  * This example shows how to blink a pin on a seesaw.
  * Attach the positive (longer lead) of the LED to pin 15 on the seesaw, and
  * the negative lead of the LED to ground through a 1k ohm resistor.
+ * On the STM32C031, set BLINK_PIN to 31 to blink the onboard LED (LOW is on).
  */
 
 #include "Adafruit_seesaw.h"
@@ -43,8 +44,8 @@ void setup() {
 }
 
 void loop() {
-  ss.digitalWrite(BLINK_PIN, HIGH);   // turn the LED on (HIGH is the voltage level)
-  delay(100);                       // wait for a second
-  ss.digitalWrite(BLINK_PIN, LOW);    // turn the LED off by making the voltage LOW
+  ss.digitalWrite(BLINK_PIN, HIGH);
+  delay(100);
+  ss.digitalWrite(BLINK_PIN, LOW);
   delay(100);  
 }

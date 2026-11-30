@@ -1,8 +1,9 @@
 #include <seesaw_neopixel.h>
+// STM32C011/C031: set PIN to 4 and connect the first pixel's DIN to seesaw pin 4.
 #define PIN 10
 
 // Parameter 1 = number of pixels in strip
-// Parameter 2 = Arduino pin number (most are valid)
+// Parameter 2 = seesaw pin number
 // Parameter 3 = pixel type flags, add together as needed:
 //   NEO_KHZ800  800 KHz bitstream (most NeoPixel products w/WS2812 LEDs)
 //   NEO_KHZ400  400 KHz (classic 'v1' (not v2) FLORA pixels, WS2811 drivers)
