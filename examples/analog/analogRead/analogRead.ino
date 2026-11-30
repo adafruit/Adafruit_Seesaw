@@ -9,6 +9,7 @@ Adafruit_seesaw ss;
 // on SAMD09, analog in can be 2, 3, or 4
 // on Attinyxy7, analog in can be 0-3, 6, 7, 18-20
 // on Attinyxy6, analog in can be 0-5, 14-16
+// on STM32C011, analog in can be 0-8, 11, or 12
 #define   ANALOGIN   2
 
 void setup() {
