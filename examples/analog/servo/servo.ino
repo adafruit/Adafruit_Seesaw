@@ -9,10 +9,10 @@
 Adafruit_seesaw ss;
 const uint8_t servoPin = 6;
 
-// These 16-bit duty values give roughly 1.2 to 1.8 ms pulses across the
-// listed boards (50 Hz on STM32, about 46 Hz on SAMD09).
-const int minDuty = 4000;
-const int maxDuty = 5400;
+// For a 50 Hz request, use 20000 us on STM32 or 21845 us on SAMD09.
+const uint16_t pwmPeriodUs = 20000;
+const int minPulseUs = 500;
+const int maxPulseUs = 2500;
 
 void setup() {
   Serial.begin(115200);
@@ -37,13 +37,19 @@ void setup() {
   ss.setPWMFreq(servoPin, 50);
 }
 
+void writePulse(uint16_t pulseUs) {
+  // Round the fraction of the PWM period to the nearest 16-bit duty value.
+  uint16_t duty = (pulseUs * 65535UL + pwmPeriodUs / 2) / pwmPeriodUs;
+  ss.analogWrite(servoPin, duty, 16);
+}
+
 void loop() {
-  for (int duty = minDuty; duty <= maxDuty; duty += 20) {
-    ss.analogWrite(servoPin, duty, 16);
+  for (int pulseUs = minPulseUs; pulseUs <= maxPulseUs; pulseUs += 10) {
+    writePulse(pulseUs);
     delay(20);
   }
-  for (int duty = maxDuty; duty >= minDuty; duty -= 20) {
-    ss.analogWrite(servoPin, duty, 16);
+  for (int pulseUs = maxPulseUs; pulseUs >= minPulseUs; pulseUs -= 10) {
+    writePulse(pulseUs);
     delay(20);
   }
 }
