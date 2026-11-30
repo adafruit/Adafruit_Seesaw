@@ -31,7 +31,7 @@ void setup() {
 
   Serial.print(F("Adafruit seesaw button table\n\r"));
 
-  if (!ss.begin(SEESAW_I2C_ADDRESS, -1, false)) { // Identify without resetting.
+  if (!ss.begin(SEESAW_I2C_ADDRESS)) {
     Serial.print(F("No seesaw found. Check the wiring and I2C address.\n\r"));
     while (true) delay(10);
   }

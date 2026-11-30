@@ -16,7 +16,7 @@ const int maxPulseUs = 2500;
 
 void setup() {
   Serial.begin(115200);
-  if (!ss.begin(SEESAW_ADDRESS, -1, false)) {
+  if (!ss.begin()) {
     Serial.print(F("seesaw not found. Check the I2C wiring and address.\n\r"));
     while (true) delay(10);
   }
