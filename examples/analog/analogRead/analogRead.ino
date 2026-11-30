@@ -1,7 +1,6 @@
 /*
- * Read one seesaw analog pin. Set ANALOGIN to the pin you want to read.
- * On the STM32C011 breakout, use pins 0-8, 11, or 12.
- * To see all analog inputs together, open the analogTable example.
+ * This example shows how read the ADC on a seesaw. 
+ * The default ADC pins on the SAMD09 Breakout are 2, 3, and 4.
  */
 
 #include "Adafruit_seesaw.h"
@@ -10,6 +9,7 @@ Adafruit_seesaw ss;
 // on SAMD09, analog in can be 2, 3, or 4
 // on Attinyxy7, analog in can be 0-3, 6, 7, 18-20
 // on Attinyxy6, analog in can be 0-5, 14-16
+// on STM32C011, analog in can be 0-8, 11, or 12
 #define   ANALOGIN   2
 
 void setup() {
