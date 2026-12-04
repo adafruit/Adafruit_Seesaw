@@ -7,9 +7,7 @@
 
 Adafruit_seesaw ss;
 
-// On STM32C031, set firstPin to 5 to blink 5, 6, 7; pin 13 is reserved for SWD.
-const uint8_t firstPin = 11;
-uint32_t mask = 0b111UL << firstPin;
+uint32_t mask;
 
 void setup() {
   Serial.begin(115200);
@@ -20,7 +18,18 @@ void setup() {
   }
   else Serial.println("seesaw started");
 
-  ss.pinModeBulk(mask, OUTPUT); //set pin modes
+  uint16_t productID = ss.getVersion() >> 16;
+  uint8_t firstPin = 11;
+  if (productID == 6539 || productID == 6540) { // STM32C011 or STM32C031 breakout
+    firstPin = 5;
+  }
+  mask = 0b111UL << firstPin;
+  Serial.print(F("Blinking seesaw pins "));
+  Serial.print(firstPin);
+  Serial.print(F(" through "));
+  Serial.print(firstPin + 2);
+  Serial.print(F(".\n\r"));
+  ss.pinModeBulk(mask, OUTPUT);
 }
 
 void loop() {
