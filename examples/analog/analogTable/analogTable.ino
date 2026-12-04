@@ -15,6 +15,7 @@ const Breakout breakouts[] = {
   {5681, 0x0001C03FUL}, // ATtiny816:  0-5, 14-16
   {5690, 0x0001C03FUL}, // ATtiny1616: 0-5, 14-16
   {6539, 0x000019FFUL}, // STM32C011:  0-8, 11-12
+  {6540, 0x000319FFUL}, // STM32C031:  0-8, 11-12, 16-17
 };
 
 Adafruit_seesaw ss;

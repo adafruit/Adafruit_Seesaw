@@ -1,6 +1,6 @@
-// Adafruit experimental STM32C011 seesaw I2C-to-SPI bridge.
-// For this loopback demonstration, connect PA7/MOSI to PA6/MISO on the
-// C011 breakout. Its SPI pins are 3.3 V outputs, not 5 V power connections.
+// STM32C011/C031: load the example_spi peripheral firmware, not the stock image.
+// For loopback, connect seesaw pin 7 (PA7/MOSI) to pin 6 (PA6/MISO).
+// Use 3.3 V logic on the SPI pins.
 // PA4 is chip-select and PA5 is clock. Use separate GPIOs for display D/C,
 // reset, and BUSY when adapting the bridge to an e-paper display.
 #include <seesaw_spi.h>
@@ -12,7 +12,7 @@ void setup() {
   // Wait for Serial Monitor on native-USB boards. Remove this for standalone use.
   while (!Serial) delay(10);
   delay(250);
-  Serial.print("Adafruit C011 seesaw SPI bridge\n\r");
+  Serial.print("Adafruit seesaw SPI bridge\n\r");
 
   if (!bridge.begin() || !bridge.beginSPI(1000000, 0)) {
     Serial.print("SPI bridge did not start. Check the wiring and SPI firmware.\n\r");
