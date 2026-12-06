@@ -116,7 +116,7 @@ public:
   inline bool canShow(void) { return (micros() - endTime) >= 300L; }
 
 protected:
-  boolean is800KHz, // ...true if 800 KHz pixels
+  bool is800KHz,    // ...true if 800 KHz pixels
       begun;        // true if begin() previously called
   uint16_t numLEDs, // Number of RGB LEDs in strip
       numBytes;     // Size of 'pixels' buffer below (3 or 4 bytes/pixel)
