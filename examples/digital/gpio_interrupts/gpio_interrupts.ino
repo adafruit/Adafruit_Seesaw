@@ -4,7 +4,7 @@
 
 #include "Adafruit_seesaw.h"
 
-// Wire seesaw INT (8 on SAMD09, INT on STM32C031) to Arduino pin 3.
+// Wire seesaw INT (8 on SAMD09, INT on STM32C031/C051/G071) to Arduino pin 3.
 // STM32C011 needs firmware with the interrupt output enabled on PC14.
 // Pull INT up to the breakout's 3.3V with 10k, not to the host's 5V.
 #define INT_PIN 3
@@ -25,7 +25,9 @@ void setup() {
   Serial.println(F("seesaw started OK!"));
 
   uint16_t productID = ss.getVersion() >> 16;
-  if (productID == 6539 || productID == 6540) { // STM32C011 or STM32C031 breakout
+  // STM32C011, C031, C051, and G071 breakouts use the same pins here.
+  if (productID == 6586 || productID == 6587 ||
+      productID == 6588 || productID == 6589) {
     scanPin = 11;
   }
   uint32_t mask = 1UL << scanPin;
