@@ -14,8 +14,10 @@ const Breakout breakouts[] = {
   {5233, 0x001C73EFUL}, // ATtiny817: 0-3, 5-9, 12-14, 18-20
   {5681, 0x0001C8BFUL}, // ATtiny816: 0-5, 7, 11, 14-16 (6 is INT)
   {5690, 0x0001C8BFUL}, // ATtiny1616: same header as ATtiny816
-  {6539, 0x000059FFUL}, // STM32C011: 0-8, 11-12, 14
-  {6540, 0x003B99FFUL}, // STM32C031: 0-8, 11-12, 15-17, 19-21
+  {6586, 0x000059FFUL}, // STM32C011: 0-8, 11-12, 14
+  {6587, 0x003B99FFUL}, // STM32C031: 0-8, 11-12, 15-17, 19-21
+  {6588, 0x003B99FCUL}, // STM32C051: 2-8, 11-12, 15-17, 19-21 (0-1 are UART)
+  {6589, 0x003B99FCUL}, // STM32G071: same header and UART pins as STM32C051
 };
 
 Adafruit_seesaw ss;

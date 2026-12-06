@@ -20,7 +20,9 @@ void setup() {
 
   uint16_t productID = ss.getVersion() >> 16;
   uint8_t firstPin = 11;
-  if (productID == 6539 || productID == 6540) { // STM32C011 or STM32C031 breakout
+  // STM32C011, C031, C051, and G071 breakouts use the same pins here.
+  if (productID == 6586 || productID == 6587 ||
+      productID == 6588 || productID == 6589) {
     firstPin = 5;
   }
   mask = 0b111UL << firstPin;
