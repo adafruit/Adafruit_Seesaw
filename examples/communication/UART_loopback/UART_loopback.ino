@@ -36,7 +36,7 @@ void loop() {
   if (received == sent) {
     Serial.print(F(" - PASS\n\r"));
   } else {
-    Serial.print(F(" - FAIL: check the PA0-to-PA1 jumper.\n\r"));
+    Serial.print(F(" - FAIL: check the RX-TX jumper.\n\r"));
   }
   delay(1000);
 }
